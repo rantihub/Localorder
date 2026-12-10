@@ -2,374 +2,1121 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Localorder - Feedlink Asaba Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Localorder — Feedlink Asaba Hub</title>
     <style>
         :root {
-            --primary: #1a5d1a;
-            --accent: #fbc02d;
-            --bg: #f0f2f5;
-            --text: #333;
-            --white: #ffffff;
+            --primary: #064e3b;
+            --primary-mid: #047857;
+            --primary-light: #10b981;
+            --primary-tint: #ecfdf5;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --text-dark: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --radius-sm: 8px;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 -6px 24px rgba(15, 23, 42, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
             background-color: var(--bg);
+            color: var(--text-dark);
             margin: 0;
-            padding: 0;
-            color: var(--text);
-            padding-bottom: 180px;
+            padding: 0 0 195px 0;
+            line-height: 1.4;
+            font-variant-numeric: tabular-nums;
         }
 
+        /* Sticky Header */
         header {
-            background-color: var(--primary);
-            color: var(--white);
-            padding: 15px;
-            text-align: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
+            color: #ffffff;
+            padding: 14px 16px;
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            box-shadow: 0 2px 12px rgba(6, 78, 59, 0.25);
         }
 
-        .container {
-            max-width: 600px;
+        .header-inner {
+            max-width: 640px;
             margin: 0 auto;
-            padding: 10px;
-        }
-
-        .customer-card {
-            background: var(--white);
-            padding: 15px;
-            border-radius: 12px;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-
-        .customer-card label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 5px;
-            color: var(--primary);
-        }
-
-        .customer-card input {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            box-sizing: border-box;
-            font-size: 1rem;
-        }
-
-        .category-block {
-            background: var(--white);
-            border-radius: 12px;
-            margin-bottom: 15px;
-            overflow: hidden;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-
-        .category-title {
-            background: #e8f5e9;
-            color: var(--primary);
-            padding: 12px 15px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .product-item {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1.2fr;
-            padding: 15px;
-            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
             align-items: center;
         }
 
-        .product-name { font-weight: 600; font-size: 0.95rem; }
-        .product-meta { font-size: 0.8rem; color: #666; display: block; }
-
-        input[type="number"] {
-            width: 80%;
-            padding: 10px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            text-align: center;
-            font-size: 1rem;
+        .brand-title h1 {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
         }
 
-        .sales-value {
+        .brand-title span {
+            display: block;
+            font-size: 0.75rem;
+            opacity: 0.88;
+            font-weight: 500;
+        }
+
+        .active-badge {
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(4px);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 12px 14px;
+        }
+
+        /* Controls Card */
+        .controls-card {
+            background: var(--surface);
+            padding: 16px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            margin-bottom: 12px;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 520px) {
+            .input-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 6px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 11px 36px 11px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            background: #f8fafc;
+            outline: none;
+            transition: all 0.15s ease;
+        }
+
+        .form-input:focus {
+            background: #ffffff;
+            border-color: var(--primary-mid);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+        }
+
+        .clear-field-btn {
+            position: absolute;
+            right: 8px;
+            background: #e2e8f0;
+            color: var(--text-body);
+            border: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        /* Category Filter Pills */
+        .pill-scroller {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 4px 2px 12px 2px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .pill-scroller::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-pill {
+            white-space: nowrap;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            color: var(--text-body);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .filter-pill.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        /* Category Cards */
+        .category-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            margin-bottom: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .category-header {
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-bottom: 1.5px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .category-title {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 0.3px;
+        }
+
+        .category-bag-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: var(--primary-tint);
+            color: var(--primary-mid);
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1px solid #a7f3d0;
+        }
+
+        /* Product Row */
+        .product-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            grid-template-areas:
+                "info subtotal"
+                "info stepper";
+            gap: 6px 12px;
+            padding: 14px 16px;
+            border-bottom: 1px solid #f1f5f9;
+            align-items: center;
+            transition: background-color 0.15s ease;
+        }
+
+        @media (min-width: 440px) {
+            .product-row {
+                grid-template-columns: 1fr 122px 105px;
+                grid-template-areas: "info stepper subtotal";
+                gap: 10px;
+            }
+        }
+
+        .product-row:last-child {
+            border-bottom: none;
+        }
+
+        .product-row.selected {
+            background-color: var(--primary-tint);
+            box-shadow: inset 4px 0 0 var(--primary-light);
+        }
+
+        .prod-info {
+            grid-area: info;
+        }
+
+        .prod-name {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: block;
+        }
+
+        .prod-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+            font-size: 0.84rem;
+        }
+
+        .unit-price {
+            font-weight: 800;
+            color: var(--primary-mid);
+        }
+
+        .unit-weight {
+            color: var(--text-muted);
+            font-weight: 600;
+            background: #f1f5f9;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 0.76rem;
+        }
+
+        /* Stepper */
+        .stepper {
+            grid-area: stepper;
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            height: 38px;
+            width: 118px;
+            justify-self: end;
+        }
+
+        .product-row.selected .stepper {
+            background: #ffffff;
+            border-color: var(--primary-light);
+        }
+
+        .step-btn {
+            width: 36px;
+            height: 100%;
+            border: none;
+            background: transparent;
+            color: var(--primary);
+            font-size: 1.25rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            user-select: none;
+        }
+
+        .step-btn:active {
+            background: #e2e8f0;
+        }
+
+        .qty-input {
+            width: 46px;
+            height: 100%;
+            border: none;
+            border-left: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+            background: transparent;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            outline: none;
+            -moz-appearance: textfield;
+        }
+
+        .qty-input::-webkit-outer-spin-button,
+        .qty-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .prod-subtotal {
+            grid-area: subtotal;
             text-align: right;
-            font-weight: bold;
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: var(--text-muted);
+        }
+
+        .product-row.selected .prod-subtotal {
             color: var(--primary);
         }
 
-        .summary-panel {
-            background: #fff;
-            padding: 15px;
-            border-radius: 12px;
-            margin-top: 10px;
+        /* Summary Box */
+        .summary-card {
+            background: var(--surface);
+            padding: 18px;
+            border-radius: var(--radius-lg);
+            margin-top: 16px;
             display: none;
-            border-left: 5px solid var(--accent);
+            border: 1.5px solid var(--accent);
+            box-shadow: var(--shadow-md);
         }
 
-        .footer-nav {
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-            background: var(--white);
-            box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
-            padding: 15px;
-            box-sizing: border-box;
-            z-index: 1001;
-        }
-
-        .total-row {
+        .summary-header {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 10px;
-            font-size: 1.1rem;
-            font-weight: 800;
+            align-items: center;
+            margin-bottom: 12px;
         }
 
-        .btn-grid {
+        .summary-header h3 {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .copy-btn {
+            background: var(--primary-tint);
+            color: var(--primary);
+            border: 1px solid #a7f3d0;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.84rem;
+            line-height: 1.5;
+            background: #f8fafc;
+            color: var(--text-dark);
+            padding: 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            margin: 0;
+        }
+
+        /* Utility Action Buttons */
+        .secondary-actions {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
+            margin-top: 14px;
         }
 
-        button {
-            padding: 12px;
+        .btn {
             border: none;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
+            border-radius: var(--radius-md);
+            padding: 13px 14px;
             font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.1s ease, opacity 0.15s ease;
         }
 
-        .btn-view { background: var(--accent); color: #000; }
-        .btn-wa { background: #25D366; color: #fff; }
-        .btn-reset { background: #ff5252; color: #fff; width: 100%; margin-top: 10px; }
-        .btn-month { background: #2196F3; color: #fff; width: 100%; margin-top: 10px; }
+        .btn:active {
+            transform: scale(0.98);
+        }
 
-        pre { white-space: pre-wrap; word-wrap: break-word; font-family: inherit; font-size: 0.9rem; background: #f9f9f9; padding: 10px; border-radius: 5px;}
+        .btn-history {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1.5px solid #bfdbfe;
+        }
+
+        .btn-clear {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1.5px solid #fecaca;
+        }
+
+        /* Sticky Bottom Bar */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            padding: 12px 16px 16px 16px;
+            z-index: 1001;
+        }
+
+        .bottom-inner {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .totals-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .metrics-group {
+            display: flex;
+            gap: 14px;
+        }
+
+        .metric-item span {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .metric-item strong {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .grand-total-box {
+            text-align: right;
+        }
+
+        .grand-total-box span {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .grand-total-box strong {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -0.4px;
+        }
+
+        .primary-actions {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 10px;
+        }
+
+        .btn-summary {
+            background: var(--accent);
+            color: #0f172a;
+        }
+
+        .btn-whatsapp {
+            background: #16a34a;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(22, 163, 74, 0.3);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 36px 16px;
+            color: var(--text-muted);
+            font-weight: 600;
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            border: 1px dashed var(--border);
+        }
+
+        .hidden {
+            display: none !important;
+        }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>Localorder</h1>
+    <div class="header-inner">
+        <div class="brand-title">
+            <h1>Localorder</h1>
+            <span>Feedlink Asaba Hub Price List</span>
+        </div>
+        <div class="active-badge" id="header-qty-badge">0 Items</div>
+    </div>
 </header>
 
 <div class="container">
-    <div class="customer-card">
-        <label for="cust-name">Customer Name</label>
-        <input type="text" id="cust-name" placeholder="Enter customer name..." oninput="saveCustomerName()">
+    <div class="controls-card">
+        <div class="input-grid">
+            <div>
+                <label class="field-label" for="cust-name">Customer Name</label>
+                <div class="input-wrapper">
+                    <input type="text" id="cust-name" class="form-input" placeholder="Enter customer name..." oninput="handleCustomerInput()">
+                    <button type="button" class="clear-field-btn" id="clear-cust-btn" onclick="clearField('cust-name')">✕</button>
+                </div>
+            </div>
+            <div>
+                <label class="field-label" for="search-input">Quick Search</label>
+                <div class="input-wrapper">
+                    <input type="text" id="search-input" class="form-input" placeholder="Search feed (e.g. Tilapia, 0.5mm)..." oninput="handleSearchInput()">
+                    <button type="button" class="clear-field-btn" id="clear-search-btn" onclick="clearField('search-input')">✕</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="pill-scroller" id="category-pills"></div>
+
+    <!-- Product List -->
+    <div id="product-list"></div>
+    <div id="empty-search" class="empty-state hidden">No matching products found.</div>
+
+    <!-- Order / Monthly Summary Display -->
+    <div id="summary-card" class="summary-card">
+        <div class="summary-header">
+            <h3 id="summary-title">Order Details</h3>
+            <button type="button" class="copy-btn" id="copy-summary-btn" onclick="copySummaryText()">Copy Text</button>
+        </div>
+        <pre id="summary-output"></pre>
+    </div>
+
+    <!-- Secondary Actions -->
+    <div class="secondary-actions">
+        <button type="button" class="btn btn-history" onclick="showMonthlySummary()">Monthly History</button>
+        <button type="button" class="btn btn-clear" onclick="resetOrder()">Clear Order</button>
     </div>
 </div>
 
-<div class="container" id="main-list">
-    </div>
-
-<div class="container">
-    <div id="summary-display" class="summary-panel">
-        <h3 id="sum-type">Order Details</h3>
-        <div id="summary-text"></div>
-    </div>
-    <button class="btn-month" onclick="showMonthlySummary()">View Monthly History</button>
-    <button class="btn-reset" onclick="resetOrder()">Clear Current Order</button>
-</div>
-
-<div class="footer-nav">
-    <div class="total-row">
-        <span>Total: <small id="total-weight">0kg</small></span>
-        <span id="total-naira">₦0.00</span>
-    </div>
-    <div class="btn-grid">
-        <button class="btn-view" onclick="showSummary()">Show Summary</button>
-        <button class="btn-wa" onclick="sendWhatsApp()">WhatsApp Order</button>
+<!-- Fixed Bottom Footer -->
+<div class="bottom-bar">
+    <div class="bottom-inner">
+        <div class="totals-strip">
+            <div class="metrics-group">
+                <div class="metric-item">
+                    <span>Bags / Qty</span>
+                    <strong id="total-qty">0</strong>
+                </div>
+                <div class="metric-item">
+                    <span>Total Weight</span>
+                    <strong id="total-weight">0 kg</strong>
+                </div>
+            </div>
+            <div class="grand-total-box">
+                <span>Grand Total</span>
+                <strong id="total-naira">₦0</strong>
+            </div>
+        </div>
+        <div class="primary-actions">
+            <button type="button" class="btn btn-summary" onclick="showSummary()">Order Summary</button>
+            <button type="button" class="btn btn-whatsapp" onclick="sendWhatsApp()">Send via WhatsApp</button>
+        </div>
     </div>
 </div>
 
 <script>
     const productData = [
-        { cat: "Crumbles", items: [
-            { name: "Perla Larva", price: 14000, w: 1 },
-            { name: "0.5mm", price: 57450, w: 5 },
-            { name: "0.7mm", price: 57450, w: 5 },
-            { name: "1.1mm", price: 38950, w: 5 },
-            { name: "1.8mm", price: 23700, w: 5 }
-        ]},
-        { cat: "Superior (15kg)", items: [
-            { name: "2ms", price: 31200, w: 15 },
-            { name: "3ms", price: 25800, w: 15 },
-            { name: "4.5ms", price: 23700, w: 15 },
-            { name: "6ms", price: 23700, w: 15 },
-            { name: "8ms", price: 23700, w: 15 }
-        ]},
-        { cat: "Essential (15kg)", items: [
-            { name: "3mes", price: 24750, w: 15 },
-            { name: "4.5mes", price: 22650, w: 15 },
-            { name: "6mes", price: 21150, w: 15 },
-            { name: "8mes", price: 19650, w: 15 }
-        ]},
-        { cat: "Specialties", items: [
-            { name: "Repro 8mm", price: 28500, w: 15 },
-            { name: "Aquacare Probiotic", price: 48600, w: 1 },
-            { name: "Selko PH (25L)", price: 101500, w: 25 }
-        ]},
-        { cat: "HENDRIX Broilers (25kg)", items: [
-            { name: "Prestarter", price: 23700, w: 25 },
-            { name: "B/Starter", price: 23075, w: 25 },
-            { name: "B/Finisher", price: 22575, w: 25 }
-        ]},
-        { cat: "Hendrix Essential (25kg)", items: [
-            { name: "B/Starter Ess", price: 21325, w: 25 },
-            { name: "B/Grower", price: 19500, w: 25 },
-            { name: "B/Finisher Ess", price: 19950, w: 25 }
-        ]},
-        { cat: "Hendrix Concentrates (50kg)", items: [
-            { name: "L/Prod. cct 5%", price: 82700, w: 50 },
-            { name: "L/Rearer cct 5%", price: 80200, w: 50 },
-            { name: "B/Starter cct 5%", price: 100200, w: 50 },
-            { name: "B/Finisher cct 5%", price: 96200, w: 50 }
-        ]},
-        { cat: "Mash (25kg)", items: [
-            { name: "Layer Mash", price: 13000, w: 25 },
-            { name: "Grower Mash", price: 12900, w: 25 }
-        ]}
+        {
+            id: "cat_crumbles",
+            shortName: "Crumbles",
+            cat: "SKRETTING CRUMBLES",
+            badge: "1kg – 5kg",
+            items: [
+                { id: "sk_perla", name: "Perla Larva", summaryName: "Perla Larva", price: 14000, w: 1 },
+                { id: "sk_05mm", name: "0.5mm", summaryName: "0.5mm Crumbles", price: 57450, w: 5 },
+                { id: "sk_07mm", name: "0.7mm", summaryName: "0.7mm Crumbles", price: 57450, w: 5 },
+                { id: "sk_11mm", name: "1.1mm", summaryName: "1.1mm Crumbles", price: 39950, w: 5 },
+                { id: "sk_18mm", name: "1.8mm", summaryName: "1.8mm Crumbles", price: 24700, w: 5 }
+            ]
+        },
+        {
+            id: "cat_superior",
+            shortName: "Superior",
+            cat: "SKRETTING SUPERIOR",
+            badge: "15kg Bag",
+            items: [
+                { id: "sup_2ms", name: "2ms", summaryName: "2ms Superior", price: 32700, w: 15 },
+                { id: "sup_3ms", name: "3ms", summaryName: "3ms Superior", price: 27300, w: 15 },
+                { id: "sup_45ms", name: "4.5ms", summaryName: "4.5ms Superior", price: 25500, w: 15 },
+                { id: "sup_6ms", name: "6ms", summaryName: "6ms Superior", price: 25500, w: 15 },
+                { id: "sup_8ms", name: "8ms", summaryName: "8ms Superior", price: 25500, w: 15 }
+            ]
+        },
+        {
+            id: "cat_tilapia",
+            shortName: "Tilapia",
+            cat: "SKRETTING SUPERIOR TILAPIA",
+            badge: "15kg Bag",
+            items: [
+                { id: "til_2mm", name: "2mm", summaryName: "2mm Sup Tilapia", price: 21000, w: 15 },
+                { id: "til_3mm", name: "3mm", summaryName: "3mm Sup Tilapia", price: 20250, w: 15 },
+                { id: "til_4mm", name: "4mm", summaryName: "4mm Sup Tilapia", price: 18750, w: 15 },
+                { id: "til_6mm", name: "6mm", summaryName: "6mm Sup Tilapia", price: 18500, w: 15 }
+            ]
+        },
+        {
+            id: "cat_essential",
+            shortName: "Essential",
+            cat: "SKRETTING ESSENTIAL",
+            badge: "15kg Bag",
+            items: [
+                { id: "ess_3mes", name: "3mes", summaryName: "3mes Essential", price: 26250, w: 15 },
+                { id: "ess_45mes", name: "4.5mes", summaryName: "4.5mes Essential", price: 24150, w: 15 },
+                { id: "ess_6mes", name: "6mes", summaryName: "6mes Essential", price: 22650, w: 15 },
+                { id: "ess_8mes", name: "8mes", summaryName: "8mes Essential", price: 21150, w: 15 }
+            ]
+        },
+        {
+            id: "cat_additives",
+            shortName: "Additives",
+            cat: "ADDITIVES",
+            badge: "1kg / 25L",
+            items: [
+                { id: "add_aqua", name: "Aquacare", summaryName: "Aquacare", price: 48700, w: 1 },
+                { id: "add_selko", name: "Selko PH (25ltrs)", summaryName: "Selko PH (25ltrs)", price: 102750, w: 25 }
+            ]
+        },
+        {
+            id: "cat_broiler_pro",
+            shortName: "Broiler Pro",
+            cat: "HENDRIX BROILER PRO PELLET",
+            badge: "25kg Bag",
+            items: [
+                { id: "hpro_pre", name: "Prestarter", summaryName: "Prestarter (Pro)", price: 23700, w: 25 },
+                { id: "hpro_start", name: "B/starter", summaryName: "B/Starter (Pro)", price: 23075, w: 25 },
+                { id: "hpro_fin", name: "B/Finisher", summaryName: "B/Finisher (Pro)", price: 22575, w: 25 }
+            ]
+        },
+        {
+            id: "cat_broiler_ess",
+            shortName: "Broiler Ess",
+            cat: "HENDRIX BROILER ESSENTIAL",
+            badge: "25kg Bag",
+            items: [
+                { id: "hess_start", name: "B/Starter", summaryName: "B/Starter (Ess)", price: 21325, w: 25 },
+                { id: "hess_grow", name: "B/Grower", summaryName: "B/Grower (Ess)", price: 19500, w: 25 },
+                { id: "hess_fin", name: "B/finisher", summaryName: "B/Finisher (Ess)", price: 19950, w: 25 }
+            ]
+        },
+        {
+            id: "cat_concentrate",
+            shortName: "Concentrate",
+            cat: "CONCENTRATE",
+            badge: "50kg Bag",
+            items: [
+                { id: "cct_lprod", name: "L/Prod. cct 5%", summaryName: "L/Prod. cct 5%", price: 113700, w: 50 },
+                { id: "cct_lrear", name: "L/rearer cct 5%", summaryName: "L/rearer cct 5%", price: 93200, w: 50 },
+                { id: "cct_bstart", name: "B/starter cct 5%", summaryName: "B/starter cct 5%", price: 140200, w: 50 },
+                { id: "cct_bfin", name: "B/Finisher cct 5%", summaryName: "B/Finisher cct 5%", price: 135200, w: 50 }
+            ]
+        },
+        {
+            id: "cat_mash",
+            shortName: "Mash",
+            cat: "MASH",
+            badge: "25kg Bag",
+            items: [
+                { id: "mash_l", name: "L/mash", summaryName: "L/mash", price: 16700, w: 25 },
+                { id: "mash_g", name: "G/mash", summaryName: "G/mash", price: 16600, w: 25 },
+                { id: "mash_c", name: "C/mash", summaryName: "C/mash", price: 19200, w: 25 }
+            ]
+        }
     ];
 
-    let currentOrder = JSON.parse(localStorage.getItem('localorder_current')) || {};
+    const STORAGE_ORDER_KEY = "localorder_current_v3";
+    const STORAGE_CUST_KEY = "localorder_customer_v3";
+    const STORAGE_MONTH_KEY = "localorder_monthly_v3";
+
+    let currentOrder = JSON.parse(localStorage.getItem(STORAGE_ORDER_KEY)) || {};
+    let activeCategoryFilter = "ALL";
+
+    // Fast lookup map for zero-lag calculations
+    const itemMap = {};
+    productData.forEach(group => {
+        group.items.forEach(item => {
+            itemMap[item.id] = { ...item, category: group.cat };
+        });
+    });
 
     function init() {
-        document.getElementById('cust-name').value = localStorage.getItem('localorder_customer') || "";
-        const main = document.getElementById('main-list');
+        const savedCust = localStorage.getItem(STORAGE_CUST_KEY) || "";
+        const custInput = document.getElementById("cust-name");
+        custInput.value = savedCust;
+        toggleClearBtn("cust-name", "clear-cust-btn");
+
+        renderCategoryPills();
+        renderProductList();
+        recalculateTotals();
+    }
+
+    function renderCategoryPills() {
+        const container = document.getElementById("category-pills");
+        let html = `<button type="button" class="filter-pill active" data-cat="ALL" onclick="setCategoryFilter('ALL')">All Feeds</button>`;
+        html += `<button type="button" class="filter-pill" data-cat="SELECTED" onclick="setCategoryFilter('SELECTED')">Selected Only</button>`;
+
         productData.forEach(group => {
-            let section = document.createElement('div');
-            section.className = 'category-block';
-            let html = `<div class="category-title">${group.cat}</div>`;
+            html += `<button type="button" class="filter-pill" data-cat="${group.id}" onclick="setCategoryFilter('${group.id}')">${group.shortName}</button>`;
+        });
+
+        container.innerHTML = html;
+    }
+
+    function setCategoryFilter(catId) {
+        activeCategoryFilter = catId;
+        document.querySelectorAll(".filter-pill").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.cat === catId);
+        });
+        applyFilters();
+    }
+
+    function renderProductList() {
+        const listEl = document.getElementById("product-list");
+        const fragment = document.createDocumentFragment();
+
+        productData.forEach(group => {
+            const card = document.createElement("div");
+            card.className = "category-card";
+            card.id = group.id;
+
+            let rowsHtml = `
+                <div class="category-header">
+                    <span class="category-title">${group.cat}</span>
+                    <span class="category-bag-tag">${group.badge}</span>
+                </div>
+            `;
+
             group.items.forEach(item => {
-                const qty = currentOrder[item.name] || 0;
-                html += `
-                    <div class="product-item">
-                        <div class="product-name">
-                            ${item.name}
-                            <span class="product-meta">₦${item.price.toLocaleString()} | ${item.w}kg</span>
+                const qty = currentOrder[item.id] || 0;
+                const isSelected = qty > 0;
+                const lineVal = qty * item.price;
+
+                rowsHtml += `
+                    <div class="product-row ${isSelected ? "selected" : ""}" id="row-${item.id}">
+                        <div class="prod-info">
+                            <span class="prod-name">${item.name}</span>
+                            <div class="prod-meta">
+                                <span class="unit-price">₦${item.price.toLocaleString()}</span>
+                                <span class="unit-weight">${item.w}kg</span>
+                            </div>
                         </div>
-                        <input type="number" min="0" value="${qty}" oninput="updateItem('${item.name}', this.value)">
-                        <div class="sales-value" id="val-${item.name}">₦${(qty * item.price).toLocaleString()}</div>
-                    </div>`;
+                        <div class="stepper">
+                            <button type="button" class="step-btn" aria-label="Decrease" onclick="stepQty('${item.id}', -1)">−</button>
+                            <input type="number" inputmode="numeric" min="0" class="qty-input" id="qty-${item.id}" value="${qty}" oninput="setQty('${item.id}', this.value)" onfocus="this.select()">
+                            <button type="button" class="step-btn" aria-label="Increase" onclick="stepQty('${item.id}', 1)">+</button>
+                        </div>
+                        <div class="prod-subtotal" id="sub-${item.id}">₦${lineVal.toLocaleString()}</div>
+                    </div>
+                `;
             });
-            section.innerHTML = html;
-            main.appendChild(section);
+
+            card.innerHTML = rowsHtml;
+            fragment.appendChild(card);
         });
-        updateTotals();
+
+        listEl.innerHTML = "";
+        listEl.appendChild(fragment);
     }
 
-    function saveCustomerName() {
-        localStorage.setItem('localorder_customer', document.getElementById('cust-name').value);
+    function stepQty(id, delta) {
+        const current = currentOrder[id] || 0;
+        const next = Math.max(0, current + delta);
+        const inputEl = document.getElementById(`qty-${id}`);
+        if (inputEl) inputEl.value = next;
+        setQty(id, next);
     }
 
-    function updateItem(name, qty) {
-        currentOrder[name] = parseInt(qty) || 0;
-        localStorage.setItem('localorder_current', JSON.stringify(currentOrder));
-        const product = productData.flatMap(g => g.items).find(i => i.name === name);
-        document.getElementById(`val-${name}`).innerText = `₦${(currentOrder[name] * product.price).toLocaleString()}`;
-        updateTotals();
+    function setQty(id, rawVal) {
+        const qty = Math.max(0, parseInt(rawVal, 10) || 0);
+        if (qty > 0) {
+            currentOrder[id] = qty;
+        } else {
+            delete currentOrder[id];
+        }
+
+        localStorage.setItem(STORAGE_ORDER_KEY, JSON.stringify(currentOrder));
+
+        const item = itemMap[id];
+        const rowEl = document.getElementById(`row-${id}`);
+        const subEl = document.getElementById(`sub-${id}`);
+
+        if (subEl && item) {
+            subEl.textContent = `₦${(qty * item.price).toLocaleString()}`;
+        }
+        if (rowEl) {
+            rowEl.classList.toggle("selected", qty > 0);
+        }
+
+        recalculateTotals();
+        if (activeCategoryFilter === "SELECTED") {
+            applyFilters();
+        }
     }
 
-    function updateTotals() {
-        let totalCash = 0;
-        let totalWeight = 0;
-        productData.flatMap(g => g.items).forEach(item => {
-            const qty = currentOrder[item.name] || 0;
-            totalCash += qty * item.price;
-            totalWeight += qty * item.w;
-        });
-        document.getElementById('total-naira').innerText = `₦${totalCash.toLocaleString()}`;
-        document.getElementById('total-weight').innerText = `${totalWeight.toLocaleString()}kg`;
-    }
-
-    function getSummary() {
-        const cName = document.getElementById('cust-name').value || "Valued Customer";
-        let text = `*ORDER DETAILS*\n`;
-        text += `Customer: ${cName}\n`;
-        text += `Date: ${new Date().toLocaleDateString()}\n`;
-        text += `--------------------\n`;
-        
+    function recalculateTotals() {
         let totalCash = 0;
         let totalWeight = 0;
         let totalQty = 0;
 
-        productData.flatMap(g => g.items).forEach(item => {
-            const qty = currentOrder[item.name] || 0;
-            if (qty > 0) {
-                const lineVal = qty * item.price;
-                const lineW = qty * item.w;
-                text += `• ${item.name}: ${qty} qty × ₦${item.price.toLocaleString()} = ₦${lineVal.toLocaleString()} (${lineW}kg)\n`;
-                totalCash += lineVal;
-                totalWeight += lineW;
+        for (const id in currentOrder) {
+            const qty = currentOrder[id];
+            const item = itemMap[id];
+            if (item && qty > 0) {
+                totalCash += qty * item.price;
+                totalWeight += qty * item.w;
                 totalQty += qty;
+            }
+        }
+
+        document.getElementById("total-naira").textContent = `₦${totalCash.toLocaleString()}`;
+        document.getElementById("total-weight").textContent = `${totalWeight.toLocaleString()} kg`;
+        document.getElementById("total-qty").textContent = totalQty.toLocaleString();
+        document.getElementById("header-qty-badge").textContent = `${totalQty} ${totalQty === 1 ? "Item" : "Items"}`;
+    }
+
+    function handleCustomerInput() {
+        const val = document.getElementById("cust-name").value;
+        localStorage.setItem(STORAGE_CUST_KEY, val);
+        toggleClearBtn("cust-name", "clear-cust-btn");
+    }
+
+    function handleSearchInput() {
+        toggleClearBtn("search-input", "clear-search-btn");
+        applyFilters();
+    }
+
+    function toggleClearBtn(inputId, btnId) {
+        const hasVal = document.getElementById(inputId).value.length > 0;
+        document.getElementById(btnId).style.display = hasVal ? "flex" : "none";
+    }
+
+    function clearField(inputId) {
+        const el = document.getElementById(inputId);
+        el.value = "";
+        if (inputId === "cust-name") handleCustomerInput();
+        if (inputId === "search-input") handleSearchInput();
+        el.focus();
+    }
+
+    function applyFilters() {
+        const query = document.getElementById("search-input").value.toLowerCase().trim();
+        let totalVisibleCards = 0;
+
+        productData.forEach(group => {
+            const cardEl = document.getElementById(group.id);
+            if (!cardEl) return;
+
+            const matchesCategory =
+                activeCategoryFilter === "ALL" ||
+                activeCategoryFilter === "SELECTED" ||
+                activeCategoryFilter === group.id;
+
+            if (!matchesCategory) {
+                cardEl.classList.add("hidden");
+                return;
+            }
+
+            let visibleRows = 0;
+            group.items.forEach(item => {
+                const rowEl = document.getElementById(`row-${item.id}`);
+                if (!rowEl) return;
+
+                const isSelected = (currentOrder[item.id] || 0) > 0;
+                const matchesSelectedFilter = activeCategoryFilter !== "SELECTED" || isSelected;
+                const searchHaystack = `${item.name} ${item.summaryName} ${group.cat}`.toLowerCase();
+                const matchesQuery = query === "" || searchHaystack.includes(query);
+
+                if (matchesSelectedFilter && matchesQuery) {
+                    rowEl.classList.remove("hidden");
+                    visibleRows++;
+                } else {
+                    rowEl.classList.add("hidden");
+                }
+            });
+
+            if (visibleRows > 0) {
+                cardEl.classList.remove("hidden");
+                totalVisibleCards++;
+            } else {
+                cardEl.classList.add("hidden");
             }
         });
 
-        if (totalQty === 0) return "No items in order.";
+        document.getElementById("empty-search").classList.toggle("hidden", totalVisibleCards > 0);
+    }
 
-        text += `--------------------\n*Total Qty:* ${totalQty}\n*Total Weight:* ${totalWeight}kg\n*GRAND TOTAL: ₦${totalCash.toLocaleString()}*`;
+    function buildSummaryText() {
+        const cName = document.getElementById("cust-name").value.trim() || "Valued Customer";
+        const dateStr = new Date().toLocaleDateString("en-GB", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        });
+
+        let lines = [];
+        let totalCash = 0;
+        let totalWeight = 0;
+        let totalQty = 0;
+
+        productData.forEach(group => {
+            group.items.forEach(item => {
+                const qty = currentOrder[item.id] || 0;
+                if (qty > 0) {
+                    const lineVal = qty * item.price;
+                    const lineW = qty * item.w;
+                    lines.push(`• ${item.summaryName}: ${qty} × ₦${item.price.toLocaleString()} = ₦${lineVal.toLocaleString()} (${lineW}kg)`);
+                    totalCash += lineVal;
+                    totalWeight += lineW;
+                    totalQty += qty;
+                }
+            });
+        });
+
+        if (totalQty === 0) return null;
+
+        let text = `*ORDER DETAILS*\n`;
+        text += `Customer: ${cName}\n`;
+        text += `Date: ${dateStr}\n`;
+        text += `------------------------\n`;
+        text += lines.join("\n") + "\n";
+        text += `------------------------\n`;
+        text += `*Total Qty:* ${totalQty} bags\n`;
+        text += `*Total Weight:* ${totalWeight.toLocaleString()} kg\n`;
+        text += `*GRAND TOTAL: ₦${totalCash.toLocaleString()}*`;
+
         return text;
     }
 
     function showSummary() {
-        const display = document.getElementById('summary-display');
-        document.getElementById('sum-type').innerText = "Order Details";
-        document.getElementById('summary-text').innerHTML = `<pre>${getSummary()}</pre>`;
-        display.style.display = 'block';
-        window.scrollTo(0, document.body.scrollHeight);
+        const card = document.getElementById("summary-card");
+        const title = document.getElementById("summary-title");
+        const output = document.getElementById("summary-output");
+        const copyBtn = document.getElementById("copy-summary-btn");
+
+        const summary = buildSummaryText();
+        title.textContent = "Order Details";
+        copyBtn.style.display = summary ? "inline-block" : "none";
+        output.textContent = summary || "No items selected yet. Enter quantities above to calculate an order.";
+
+        card.style.display = "block";
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function copySummaryText() {
+        const text = document.getElementById("summary-output").textContent;
+        if (!text) return;
+
+        navigator.clipboard.writeText(text).then(() => {
+            const btn = document.getElementById("copy-summary-btn");
+            btn.textContent = "Copied!";
+            setTimeout(() => {
+                btn.textContent = "Copy Text";
+            }, 1800);
+        });
     }
 
     function sendWhatsApp() {
+        const summary = buildSummaryText();
+        if (!summary) {
+            alert("Please select at least one product before sending via WhatsApp.");
+            return;
+        }
         saveToMonthly();
-        const text = encodeURIComponent(getSummary());
-        window.open(`https://wa.me/?text=${text}`, '_blank');
+        const encoded = encodeURIComponent(summary);
+        window.open(`https://wa.me/?text=${encoded}`, "_blank");
     }
 
     function saveToMonthly() {
-        let monthly = JSON.parse(localStorage.getItem('localorder_monthly')) || { qty: 0, weight: 0, value: 0 };
-        productData.flatMap(g => g.items).forEach(item => {
-            const qty = currentOrder[item.name] || 0;
-            monthly.qty += qty;
-            monthly.weight += (qty * item.w);
-            monthly.value += (qty * item.price);
-        });
-        localStorage.setItem('localorder_monthly', JSON.stringify(monthly));
+        const currentMonthKey = new Date().toISOString().slice(0, 7); // YYYY-MM
+        let monthly = JSON.parse(localStorage.getItem(STORAGE_MONTH_KEY)) || {
+            month: currentMonthKey,
+            qty: 0,
+            weight: 0,
+            value: 0
+        };
+
+        // Reset automatically if a new calendar month has started
+        if (monthly.month !== currentMonthKey) {
+            monthly = { month: currentMonthKey, qty: 0, weight: 0, value: 0 };
+        }
+
+        for (const id in currentOrder) {
+            const qty = currentOrder[id];
+            const item = itemMap[id];
+            if (item && qty > 0) {
+                monthly.qty += qty;
+                monthly.weight += qty * item.w;
+                monthly.value += qty * item.price;
+            }
+        }
+
+        localStorage.setItem(STORAGE_MONTH_KEY, JSON.stringify(monthly));
     }
 
     function showMonthlySummary() {
-        let monthly = JSON.parse(localStorage.getItem('localorder_monthly')) || { qty: 0, weight: 0, value: 0 };
-        const display = document.getElementById('summary-display');
-        document.getElementById('sum-type').innerText = "Monthly Cumulative Summary";
-        document.getElementById('summary-text').innerHTML = `
-            <pre>
-Total Qty for Month: ${monthly.qty}
-Total Weight for Month: ${monthly.weight.toLocaleString()} kg
-Total Value for Month: ₦${monthly.value.toLocaleString()}
-            </pre>`;
-        display.style.display = 'block';
+        const currentMonthKey = new Date().toISOString().slice(0, 7);
+        let monthly = JSON.parse(localStorage.getItem(STORAGE_MONTH_KEY)) || {
+            month: currentMonthKey,
+            qty: 0,
+            weight: 0,
+            value: 0
+        };
+
+        const card = document.getElementById("summary-card");
+        document.getElementById("summary-title").textContent = `Monthly Cumulative (${monthly.month})`;
+        document.getElementById("copy-summary-btn").style.display = "inline-block";
+        document.getElementById("summary-output").textContent =
+            `Total Qty Logged: ${monthly.qty.toLocaleString()} bags\n` +
+            `Total Weight Logged: ${monthly.weight.toLocaleString()} kg\n` +
+            `Total Sales Value: ₦${monthly.value.toLocaleString()}`;
+
+        card.style.display = "block";
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function resetOrder() {
-        if(confirm("Clear current order and customer name?")) {
+        if (confirm("Clear current order quantities and customer name?")) {
             currentOrder = {};
-            localStorage.removeItem('localorder_current');
-            localStorage.removeItem('localorder_customer');
-            location.reload();
+            localStorage.removeItem(STORAGE_ORDER_KEY);
+            localStorage.removeItem(STORAGE_CUST_KEY);
+
+            document.getElementById("cust-name").value = "";
+            document.getElementById("search-input").value = "";
+            toggleClearBtn("cust-name", "clear-cust-btn");
+            toggleClearBtn("search-input", "clear-search-btn");
+            document.getElementById("summary-card").style.display = "none";
+
+            setCategoryFilter("ALL");
+            renderProductList();
+            recalculateTotals();
         }
     }
 
-    init();
+    window.addEventListener("DOMContentLoaded", init);
 </script>
 </body>
 </html>
